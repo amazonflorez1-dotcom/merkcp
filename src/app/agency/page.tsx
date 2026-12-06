@@ -2,6 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { DEMO_MODE } from "@/lib/demo";
+import { getDb } from "@/lib/workspace";
 import { Card, Empty, PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Clientes" };
@@ -11,7 +13,7 @@ async function createWorkspace(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
   const slug = String(formData.get("slug") ?? "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
   if (!name || !slug) return;
-  const supabase = await createClient();
+  const supabase = await getDb();
   const { data, error } = await supabase.from("workspaces").insert({ name, slug }).select("id").single();
   if (error) throw new Error(error.message);
   // Pipeline de ventas por defecto
@@ -29,10 +31,14 @@ async function createWorkspace(formData: FormData) {
 }
 
 export default async function AgencyPage() {
-  const supabase = await createClient();
-  const { data: auth } = await supabase.auth.getUser();
-  const { data: profile } = await supabase.from("profiles").select("is_agency_staff").eq("id", auth.user!.id).single();
-  if (!profile?.is_agency_staff) redirect("/");
+  if (!DEMO_MODE) {
+    const auth = await createClient();
+    const { data: user } = await auth.auth.getUser();
+    if (!user.user) redirect("/login");
+    const { data: profile } = await auth.from("profiles").select("is_agency_staff").eq("id", user.user.id).single();
+    if (!profile?.is_agency_staff) redirect("/");
+  }
+  const supabase = await getDb();
 
   const { data: workspaces } = await supabase.from("workspaces").select("id, name, slug, status, plan").order("name");
 

@@ -4,6 +4,16 @@ import { NextResponse, type NextRequest } from "next/server";
 const PUBLIC_PREFIXES = ["/login", "/auth", "/p/", "/s/", "/api/track", "/api/forms", "/api/webhooks"];
 
 export async function updateSession(request: NextRequest) {
+  // Modo demo temporal: sin login (ver src/lib/demo.ts)
+  if (process.env.MERKCP_DEMO_MODE === "true") return NextResponse.next({ request });
+
+  // Si Supabase devuelve el enlace mágico a la portada (Site URL), lo pasamos al callback.
+  if (request.nextUrl.pathname === "/" && request.nextUrl.searchParams.has("code")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { DEMO_MODE } from "@/lib/demo";
 
 // Enrutador de entrada: staff → panel de agencia; cliente → su portal.
 export default async function Home() {
+  if (DEMO_MODE) redirect("/agency");
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect("/login");

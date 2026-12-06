@@ -15,7 +15,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ works
       workspace_id: workspace.id,
       email: String(formData.get("email")).trim().toLowerCase(),
       role: String(formData.get("role")) as "admin" | "editor" | "viewer",
-      invited_by: user.id,
+      invited_by: user?.id ?? null,
     });
     if (error) throw new Error(error.message);
     // TODO: enviar correo de invitación con Resend (RESEND_API_KEY de la agencia) → /invite/<token>

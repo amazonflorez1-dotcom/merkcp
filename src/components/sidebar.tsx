@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { signOut } from "@/app/login/actions";
+import { DEMO_MODE } from "@/lib/demo";
 
 const NAV = [
   { href: "", label: "Resumen" },
@@ -26,7 +27,11 @@ export function Sidebar({ slug, name, isStaff }: { slug: string; name: string; i
         ))}
       </nav>
       {isStaff && <Link href="/agency" className="mb-2 rounded-md px-3 py-2 text-sm text-brand hover:bg-border/50">← Todos los clientes</Link>}
-      <form action={signOut}><button className="w-full rounded-md px-3 py-2 text-left text-sm text-muted hover:bg-border/50">Salir</button></form>
+      {DEMO_MODE ? (
+        <p className="rounded-md bg-amber-500/15 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">Modo demo · sin inicio de sesión</p>
+      ) : (
+        <form action={signOut}><button className="w-full rounded-md px-3 py-2 text-left text-sm text-muted hover:bg-border/50">Salir</button></form>
+      )}
     </aside>
   );
 }
