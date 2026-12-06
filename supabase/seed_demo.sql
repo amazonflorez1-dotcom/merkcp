@@ -91,7 +91,7 @@ begin
         insert into public.analytics_events (workspace_id, channel, event_name, entity_type, entity_id, session_id, utm_source, utm_campaign, occurred_at)
         values (ws, 'web', 'lead', 'landing_page', lp, sess, src, camp, d + (i * interval '7 minutes') + interval '2 minutes');
       end if;
-      if i % 31 = 0 then
+      if i % 13 = 0 then
         insert into public.analytics_events (workspace_id, channel, event_name, session_id, utm_source, utm_campaign, value, currency, occurred_at)
         values (ws, 'store', 'purchase', sess, src, camp, 42000 * (1 + i % 4), 'COP', d + (i * interval '7 minutes') + interval '10 minutes');
       end if;

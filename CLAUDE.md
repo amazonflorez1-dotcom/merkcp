@@ -9,6 +9,7 @@ Next.js 15 (App Router, Server Components/Actions) · TypeScript estricto · Tai
 ## Reglas de oro
 1. **Multi-tenant**: cada tabla de negocio tiene `workspace_id` y RLS con `public.has_workspace_role(workspace_id, '<rol>')`. Una tabla nueva sin eso no se aprueba.
 2. **Cambios de BD** solo vía migración nueva en `supabase/migrations/` (nunca editar una ya aplicada). Después: `npm run db:types`.
+   Este proyecto de Supabase NO concede permisos automáticos: la migración 009 fija privilegios por defecto, pero verifica que `anon` solo tenga SELECT en lo público y que las tablas de secretos no tengan grants para `authenticated`.
 3. `createClient()` de `@/lib/supabase/server` (respeta RLS) para todo lo del usuario. `createAdminClient()` (salta RLS) **solo** en `src/app/api/**` (webhooks, tracking, formularios públicos), validando el workspace desde la BD, nunca desde el body.
 4. Credenciales de clientes: `saveIntegrationSecrets` / `getIntegrationSecrets` (AES-256-GCM). Nunca devolverlas al navegador ni loguearlas.
 5. Portal: rutas bajo `src/app/w/[workspace]/`, cargar contexto con `getWorkspace(slug)` y comprobar `can('editor'|'admin')` en acciones.
