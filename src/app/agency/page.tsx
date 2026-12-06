@@ -7,6 +7,8 @@ import { getDb } from "@/lib/workspace";
 import { Card, Empty, PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Clientes" };
+// Datos vivos por petición (y en modo demo no hay cookies que lo marquen como dinámico)
+export const dynamic = "force-dynamic";
 
 async function createWorkspace(formData: FormData) {
   "use server";

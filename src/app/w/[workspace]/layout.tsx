@@ -1,6 +1,9 @@
 import { Sidebar } from "@/components/sidebar";
 import { getWorkspace } from "@/lib/workspace";
 
+// Datos vivos por petición (y en modo demo no hay cookies que lo marquen como dinámico)
+export const dynamic = "force-dynamic";
+
 export default async function WorkspaceLayout({
   children,
   params,

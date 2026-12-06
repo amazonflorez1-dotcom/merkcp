@@ -2,6 +2,9 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { DEMO_MODE } from "@/lib/demo";
 
+// Datos vivos por petición (y en modo demo no hay cookies que lo marquen como dinámico)
+export const dynamic = "force-dynamic";
+
 // Enrutador de entrada: staff → panel de agencia; cliente → su portal.
 export default async function Home() {
   if (DEMO_MODE) redirect("/agency");
